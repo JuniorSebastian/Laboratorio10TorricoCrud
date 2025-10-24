@@ -1,0 +1,56 @@
+@model IEnumerable<Laboratorio10.Models.Enrollment>
+
+@{
+  ViewBag.Title = "Lista de Inscripciones";
+}
+
+<h2>Lista de Inscripciones</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+ <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>? @TempData["SuccessMessage"]</strong>
+ <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+   <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<p>
+    @Html.ActionLink("Crear Nueva", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("??? Ver Papelera", "Recycle", null, new { @class = "btn btn-warning" })
+</p>
+<table class="table table-striped">
+    <tr>
+        <th>
+ @Html.DisplayNameFor(model => model.Course.Title)
+        </th>
+ <th>
+   @Html.DisplayNameFor(model => model.Student.LastName)
+     </th>
+        <th>
+     @Html.DisplayNameFor(model => model.Grade)
+   </th>
+ <th>Acciones</th>
+    </tr>
+
+@foreach (var item in Model) {
+ <tr>
+        <td>
+  @Html.DisplayFor(modelItem => item.Course.Title)
+     </td>
+        <td>
+     @Html.DisplayFor(modelItem => item.Student.LastName) @Html.DisplayFor(modelItem => item.Student.FirstName)
+        </td>
+   <td>
+        @Html.DisplayFor(modelItem => item.Grade)
+     </td>
+  <td>
+   @Html.ActionLink("Editar", "Edit", new { id=item.EnrollmentID }, new { @class = "btn btn-sm btn-warning" })
+     @Html.ActionLink("Detalles", "Details", new { id=item.EnrollmentID }, new { @class = "btn btn-sm btn-info" })
+    @Html.ActionLink("Eliminar", "Delete", new { id=item.EnrollmentID }, new { @class = "btn btn-sm btn-danger" })
+     </td>
+    </tr>
+}
+
+</table>

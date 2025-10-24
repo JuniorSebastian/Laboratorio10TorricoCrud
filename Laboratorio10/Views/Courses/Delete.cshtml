@@ -1,0 +1,40 @@
+@model Laboratorio10.Models.Course
+
+@{
+  ViewBag.Title = "Eliminar Curso";
+}
+
+<h2>Eliminar Curso</h2>
+
+<h3>¿Está seguro que desea eliminar este curso?</h3>
+<div>
+    <h4>Curso</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+    @Html.DisplayNameFor(model => model.Title)
+   </dt>
+
+  <dd>
+@Html.DisplayFor(model => model.Title)
+        </dd>
+
+   <dt>
+@Html.DisplayNameFor(model => model.Credits)
+        </dt>
+
+        <dd>
+ @Html.DisplayFor(model => model.Credits)
+    </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+   @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+       <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+     @Html.ActionLink("Volver a la Lista", "Index")
+    </div>
+  }
+</div>

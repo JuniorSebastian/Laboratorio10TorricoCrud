@@ -1,0 +1,42 @@
+@model Laboratorio10.Models.Enrollment
+
+@{
+ ViewBag.Title = "Detalles de la Inscripción";
+}
+
+<h2>Detalles de la Inscripción</h2>
+
+<div>
+ <h4>Inscripción</h4>
+    <hr />
+    <dl class="dl-horizontal">
+     <dt>
+        @Html.DisplayNameFor(model => model.Course.Title)
+  </dt>
+
+ <dd>
+  @Html.DisplayFor(model => model.Course.Title)
+   </dd>
+
+ <dt>
+  @Html.DisplayNameFor(model => model.Student.LastName)
+ </dt>
+
+   <dd>
+ @Html.DisplayFor(model => model.Student.LastName) @Html.DisplayFor(model => model.Student.FirstName)
+   </dd>
+
+   <dt>
+            @Html.DisplayNameFor(model => model.Grade)
+        </dt>
+
+ <dd>
+  @Html.DisplayFor(model => model.Grade)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.EnrollmentID }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

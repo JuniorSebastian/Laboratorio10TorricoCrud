@@ -1,0 +1,67 @@
+@model IEnumerable<Laboratorio10.Models.Course>
+
+@{
+    ViewBag.Title = "Papelera de Cursos";
+}
+
+<h2>??? Papelera de Cursos</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>? @TempData["SuccessMessage"]</strong>
+<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+   </button>
+    </div>
+}
+
+<div class="alert alert-info">
+    <strong>?? Información:</strong> Aquí se muestran los cursos eliminados. Puedes restaurarlos o eliminarlos permanentemente.
+</div>
+
+<p>
+    @Html.ActionLink("? Volver a la Lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover">
+  <tr class="table-dark">
+   <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Credits)</th>
+   <th>Acciones</th>
+        </tr>
+
+        @foreach (var item in Model)
+   {
+            <tr>
+ <td>@Html.DisplayFor(modelItem => item.Title)</td>
+  <td>@Html.DisplayFor(modelItem => item.Credits)</td>
+       <td>
+ @using (Html.BeginForm("Restore", "Courses", new { id = item.CourseID }, FormMethod.Post, new { style = "display:inline;" }))
+      {
+@Html.AntiForgeryToken()
+       <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('¿Está seguro que desea restaurar este curso?');">
+           ?? Restaurar
+           </button>
+     }
+   
+     @using (Html.BeginForm("PermanentDelete", "Courses", new { id = item.CourseID }, FormMethod.Post, new { style = "display:inline;" }))
+  {
+  @Html.AntiForgeryToken()
+   <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('?? ADVERTENCIA: Esto eliminará el curso permanentemente de la base de datos. ¿Está seguro?');">
+              ??? Eliminar Permanente
+       </button>
+   }
+       </td>
+      </tr>
+        }
+    </table>
+}
+else
+{
+  <div class="alert alert-warning">
+        <strong>? ¡La papelera está vacía!</strong> No hay cursos eliminados.
+ </div>
+}

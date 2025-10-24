@@ -1,0 +1,48 @@
+@model Laboratorio10.Models.Enrollment
+
+@{
+    ViewBag.Title = "Eliminar Inscripción";
+}
+
+<h2>Eliminar Inscripción</h2>
+
+<h3>¿Está seguro que desea eliminar esta inscripción?</h3>
+<div>
+    <h4>Inscripción</h4>
+    <hr />
+    <dl class="dl-horizontal">
+ <dt>
+            @Html.DisplayNameFor(model => model.Course.Title)
+ </dt>
+
+        <dd>
+    @Html.DisplayFor(model => model.Course.Title)
+ </dd>
+
+   <dt>
+     @Html.DisplayNameFor(model => model.Student.LastName)
+  </dt>
+
+   <dd>
+       @Html.DisplayFor(model => model.Student.LastName) @Html.DisplayFor(model => model.Student.FirstName)
+        </dd>
+
+  <dt>
+  @Html.DisplayNameFor(model => model.Grade)
+  </dt>
+
+  <dd>
+     @Html.DisplayFor(model => model.Grade)
+    </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+   @Html.AntiForgeryToken()
+
+   <div class="form-actions no-color">
+      <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+    @Html.ActionLink("Volver a la Lista", "Index")
+ </div>
+  }
+</div>
